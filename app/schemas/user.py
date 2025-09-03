@@ -17,5 +17,7 @@ class UserUpdate(User):
 
 
 class UserCreate(BaseModel):
-    emails: str
+    name: str
+    email: str
     password: str
+    role: str
