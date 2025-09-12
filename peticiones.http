@@ -1,8 +1,10 @@
 @urlbase = http://localhost:8000
 @usuarios = {{urlbase}}/users
+@url=https://back-simple-phyton.onrender.com
+@usuario={{url}}/user
 
 
-POST {{usuarios}}
+POST {{usuario}}
 Content-Type: application/json
 
 {

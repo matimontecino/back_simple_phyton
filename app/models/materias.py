@@ -1,26 +1,9 @@
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
-from typing import List
+from sqlalchemy import Column, Integer, String
+from app.database.database import Base
 
-router = APIRouter()
+class Materia(Base):
+    __tablename__ = "materias"
 
-# Modelo de Materia
-class Materia(BaseModel):
-    id: int
-    nombre: str
-    descripcion: str
-
-# Base de datos simulada
-materias_db: List[Materia] = []
-
-@router.get("/materias", response_model=List[Materia])
-def get_materias():
-    return materias_db
-
-@router.post("/materias", response_model=Materia)
-def create_materia(materia: Materia):
-    for m in materias_db:
-        if m.id == materia.id:
-            raise HTTPException(status_code=400, detail="ID ya existe")
-    materias_db.append(materia)
-    return materia
+    id = Column(Integer, primary_key=True, index=True)
+    nombre = Column(String(100), nullable=False)
+    descripcion = Column(String(255), nullable=True)

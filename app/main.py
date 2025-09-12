@@ -1,10 +1,8 @@
 from fastapi import FastAPI, Depends
 from sqlalchemy.orm import Session
 from app.database.database import get_db
-from app.models import user
+from app.api.routes import user, materia, usuario_materias
 from sqlalchemy import text
-from app.api.routes import user
-
 
 # Crear la aplicación FastAPI
 app = FastAPI(
@@ -13,13 +11,10 @@ app = FastAPI(
     version="1.0.0",
 )
 
-
 # Ruta para probar la conexión a la base de datos
 @app.get("/health")
 async def health_check(db: Session = Depends(get_db)):
-    """Verificar el estado de la aplicación y la base de datos."""
     try:
-        # Intentar hacer una consulta simple
         db.execute(text("SELECT 1"))
         return {
             "status": "healthy",
@@ -29,5 +24,7 @@ async def health_check(db: Session = Depends(get_db)):
     except Exception as e:
         return {"status": "unhealthy", "database": "disconnected", "error": str(e)}
 
-
+# Incluir routers
 app.include_router(user.router)
+app.include_router(materia.router)
+app.include_router(usuario_materias.router)
