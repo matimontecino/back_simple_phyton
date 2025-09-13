@@ -1,8 +1,15 @@
 from fastapi import FastAPI, Depends
 from sqlalchemy.orm import Session
-from app.database.database import get_db
+from app.database.database import get_db, engine, Base
 from app.api.routes import user, materia, usuario_materias
 from sqlalchemy import text
+
+# Importar todos los modelos para que SQLAlchemy los conozca
+from app.models.materias import Materia
+# Importa aquí todos tus otros modelos si los tienes
+
+# Crear las tablas en la base de datos
+Base.metadata.create_all(bind=engine)
 
 # Crear la aplicación FastAPI
 app = FastAPI(

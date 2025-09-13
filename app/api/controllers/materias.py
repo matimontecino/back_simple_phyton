@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
 from app.models.materias import Materia as MateriaModel
-from app.schemas.materia import MateriaCreate, Materia
+from app.schemas.materia import MateriaCreate
 
 def get_materias(db: Session):
     return db.query(MateriaModel).all()

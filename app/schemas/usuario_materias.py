@@ -1,15 +1,13 @@
 from pydantic import BaseModel
-from typing import List
 
-class UsuarioMateriaBase(BaseModel):
+class UsuarioMateriaCreate(BaseModel):
     usuario_id: int
     materia_id: int
 
-class UsuarioMateriaCreate(UsuarioMateriaBase):
-    pass
-
-class UsuarioMateria(UsuarioMateriaBase):
+class UsuarioMateria(BaseModel):
     id: int
+    usuario_id: int
+    materia_id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True

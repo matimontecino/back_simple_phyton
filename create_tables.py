@@ -1,9 +1,33 @@
-from app.database.database import Base, engine
-from app.models.user import User
+"""
+Script para crear todas las tablas en la base de datos
+Ejecuta este archivo una vez para crear las tablas iniciales
+"""
 
-# Si después agregás más modelos, importalos aquí también:
-# from app.models.materia import Materia
-# from app.models.usuario_materia import UsuarioMateria
+from app.database.database import engine, Base
+from app.models.materias import Materia
+# Importa aquí todos tus otros modelos
 
-Base.metadata.create_all(bind=engine)
-print("Tablas creadas correctamente")
+def create_tables():
+    """Crear todas las tablas definidas en los modelos"""
+    try:
+        print("Creando tablas en la base de datos...")
+        Base.metadata.create_all(bind=engine)
+        print("✅ Tablas creadas exitosamente!")
+        
+        # Verificar que la tabla materias existe
+        from sqlalchemy import inspect
+        inspector = inspect(engine)
+        tables = inspector.get_table_names()
+        
+        if "materias" in tables:
+            print("✅ Tabla 'materias' creada correctamente")
+        else:
+            print("❌ Error: Tabla 'materias' no fue creada")
+            
+        print(f"Tablas en la base de datos: {tables}")
+        
+    except Exception as e:
+        print(f"❌ Error al crear las tablas: {str(e)}")
+
+if __name__ == "__main__":
+    create_tables()
